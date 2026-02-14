@@ -1,0 +1,26 @@
+version: "3.7"
+services:
+  ubuntu-for-linux-structure:  ## linux structure用
+    image: ubuntu:22.04
+    container_name: ubuntu-for-linux-structure
+    command: tail -f /dev/null
+    volumes:
+      - ~/study:/work/
+    tty: true
+
+  mysql-server:
+    image: mysql:latest
+    container_name: mysql-server
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - default
+    ports:
+      - "3308:3308"
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    restart: always
+
+networks:
+  default:
+    name: study
